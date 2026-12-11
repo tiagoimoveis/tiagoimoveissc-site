@@ -178,7 +178,15 @@ const imoveis=[
    fotos:[],
    detalhe:"Frente mar, bloco 1, lateral norte. 111,88 m² privativos, com 3 suítes, living, cozinha, área de serviço, lavabo e sacada de 7,70 m².",
    descricao:"Apartamento tipo 04 na lateral norte do bloco 1, frente mar. São 111,88 m² privativos, com 3 suítes, living e sala de jantar integrados à cozinha, área de serviço, lavabo e sacada de 7,70 m². Entrega prevista para setembro de 2027, com obra em 65%.",
-   preco:"R$ 1.595.000"}
+   preco:"R$ 1.595.000"},
+  {nome:"Atrium Fazenda, Studio 503",cidade:"Itajaí",situacao:"planta",cardImg:"atrium-fachada.jpg",fotosTitulo:"Fotos do empreendimento",fotos:[{src:"atrium-fachada.jpg",cap:"Fachada"},{src:"atrium-rooftop.jpg",cap:"Rooftop"},{src:"atrium-piscina.jpg",cap:"Piscina"},{src:"atrium-terraco.jpg",cap:"Terraço da cobertura"},{src:"atrium-gourmet.jpg",cap:"Espaço gourmet"},{src:"atrium-hall.jpg",cap:"Hall de entrada"},{src:"atrium-festas.jpg",cap:"Salão de festas"},{src:"atrium-jogos.jpg",cap:"Sala de jogos"},{src:"atrium-kids.jpg",cap:"Espaço kids"},{src:"atrium-living.jpg",cap:"Living (ilustração)"},{src:"atrium-suite.jpg",cap:"Suíte (ilustração)"}],recursos:["Entrega prevista para dezembro de 2029 (obra em 20%)","Entrada de 10%, 15% em até 38 parcelas mensais, 15% em 6 reforços e 60% financiados na entrega","Pagamento à vista com desconto, mediante análise de proposta","Living integrado e sacada","Piso porcelanato e vinílico","Acabamento em gesso","Infraestrutura para ar-condicionado e água quente","Gás e hidrômetro individuais","Acesso biométrico e vídeo porteiro","Lazer com piscina, rooftop, espaço gourmet, salão de festas, sala de jogos e espaço kids"],
+   detalhe:"Studio de 25,76 m² privativos, sem vaga de garagem. Bairro Fazenda, Itajaí. Entrega em dezembro de 2029.",
+   descricao:"Studio de 25,76 m² privativos no Atrium Fazenda, da Plann Empreendimentos. Esta unidade não tem vaga de garagem. Rua Arnaldo José de Oliveira, 72, bairro Fazenda, Itajaí, próximo ao Bistek. Obra iniciada em novembro de 2025, com entrega prevista para dezembro de 2029. Não se enquadra no Minha Casa Minha Vida.",
+   preco:"R$ 460.300"},
+  {nome:"Atrium Fazenda, Studio 504",cidade:"Itajaí",situacao:"planta",cardImg:"atrium-rooftop.jpg",fotosTitulo:"Fotos do empreendimento",fotos:[{src:"atrium-fachada.jpg",cap:"Fachada"},{src:"atrium-rooftop.jpg",cap:"Rooftop"},{src:"atrium-piscina.jpg",cap:"Piscina"},{src:"atrium-terraco.jpg",cap:"Terraço da cobertura"},{src:"atrium-gourmet.jpg",cap:"Espaço gourmet"},{src:"atrium-hall.jpg",cap:"Hall de entrada"},{src:"atrium-festas.jpg",cap:"Salão de festas"},{src:"atrium-jogos.jpg",cap:"Sala de jogos"},{src:"atrium-kids.jpg",cap:"Espaço kids"},{src:"atrium-living.jpg",cap:"Living (ilustração)"},{src:"atrium-suite.jpg",cap:"Suíte (ilustração)"}],recursos:["Entrega prevista para dezembro de 2029 (obra em 20%)","Entrada de 10%, 15% em até 38 parcelas mensais, 15% em 6 reforços e 60% financiados na entrega","Pagamento à vista com desconto, mediante análise de proposta","Living integrado e sacada","Piso porcelanato e vinílico","Acabamento em gesso","Infraestrutura para ar-condicionado e água quente","Gás e hidrômetro individuais","Acesso biométrico e vídeo porteiro","Lazer com piscina, rooftop, espaço gourmet, salão de festas, sala de jogos e espaço kids"],
+   detalhe:"Studio de 31,05 m² privativos, com 1 vaga de garagem. Bairro Fazenda, Itajaí. Entrega em dezembro de 2029.",
+   descricao:"Studio de 31,05 m² privativos no Atrium Fazenda, da Plann Empreendimentos, com 1 vaga de garagem. Rua Arnaldo José de Oliveira, 72, bairro Fazenda, Itajaí, próximo ao Bistek. Obra iniciada em novembro de 2025, com entrega prevista para dezembro de 2029. Não se enquadra no Minha Casa Minha Vida.",
+   preco:"R$ 553.929"}
 ];
 function linkWa(nome){return WA+"?text="+encodeURIComponent("Olá! Tenho interesse no "+nome+". Pode me enviar a análise de investimento?");}
 function figura(g){return '<figure><img loading="lazy" src="'+g.src+'" alt="'+g.cap+'"><figcaption>'+g.cap+'</figcaption></figure>';}
@@ -190,8 +198,8 @@ function render(){
 }
 function abrir(idx){
   const i=imoveis[idx];
-  const fotos=(i.fotos||[]).length?'<h3>Fotos do apartamento</h3><div class="gal">'+i.fotos.map(figura).join("")+'</div>':'';
-  const recursos=i.ilha?'<h3>Acabamentos do apartamento</h3><ul>'+APTO_RECURSOS.map(r=>'<li>'+r+'</li>').join("")+'</ul>':'';
+  const fotos=(i.fotos||[]).length?'<h3>'+(i.fotosTitulo||'Fotos do apartamento')+'</h3><div class="gal">'+i.fotos.map(figura).join("")+'</div>':'';
+  const recursos=i.recursos?'<h3>Informações do empreendimento</h3><ul>'+i.recursos.map(r=>'<li>'+r+'</li>').join("")+'</ul>':i.ilha?'<h3>Acabamentos do apartamento</h3><ul>'+APTO_RECURSOS.map(r=>'<li>'+r+'</li>').join("")+'</ul>':'';
   const galeria=i.ilha?'<h3>Fotos do empreendimento</h3><div class="gal">'+GAL_DEV.map(figura).join("")+'</div>':'';
   const planta=i.img?'<h3>Planta</h3><img class="plant" src="'+i.img+'" alt="Planta: '+i.nome+'">':'';
   document.getElementById("modalIn").innerHTML=
