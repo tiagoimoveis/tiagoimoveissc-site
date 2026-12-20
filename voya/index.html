@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voya Porto Belo</title>
+<meta name="description" content="Voya Residence, em Porto Belo: escolha o andar, abra as 10 plantas em 3D e conheça o lazer. Atendimento com Tiago Costa, CRECI 33.641.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gilda+Display&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0a0f1a;--graph:#2b2b2c;--lamp:#ffc873;--mural:#ece5da;--ink:#1c1b1a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gilda Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(32px,4.4vw,50px)}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}[hidden]{display:none!important}
+button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:46px;padding:12px 18px;border-radius:4px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.hot{background:var(--lamp);color:#241703}.hot:hover{background:#ffdba0}.ghost{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}.ghost:hover{background:#ffffff2b}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:620px;max-height:1050px;overflow:hidden;background:linear-gradient(#0b1d42,#0a0f1a 30%)}
+#cam{position:absolute;left:0;top:0;width:2150px;height:2296px;transform-origin:0 0;transition:transform 1.15s cubic-bezier(.6,0,.2,1);-webkit-mask-image:linear-gradient(90deg,#000 72%,#0000 99%);mask-image:linear-gradient(90deg,#000 72%,#0000 99%)}
+#cam img{width:100%;height:100%;max-width:none}#cam svg{position:absolute;inset:0;width:100%;height:100%}
+#fls polygon{fill:#ffc873;fill-opacity:0;cursor:pointer;stroke:#ffc873;stroke-opacity:0;stroke-width:5}#fls polygon:hover{fill-opacity:.28}#fls polygon.on{fill-opacity:.5;stroke-opacity:1}
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:14px max(5vw,16px) 30px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#0a0f1acc,#0a0f1a00)}
+.top>a{font:400 25px/1 "Gilda Display",serif;letter-spacing:.06em;text-decoration:none;padding:10px 0}.top nav{display:flex;gap:22px;font-weight:500}.top nav a{text-decoration:none;padding:11px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lead{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(42vw,470px)}.lead img{width:150px;margin-bottom:34px}.lead h1{font-size:clamp(36px,4.4vw,52px)}.lead p{margin:16px 0 26px;font-size:17px;color:#e3e5ea}
+.pick{background:#141b29e8;border-radius:8px;padding:12px 16px 8px}.pick label{display:flex;justify-content:space-between;font-weight:500}.pick output{font-weight:600;color:var(--lamp)}
+input[type=range]{width:100%;height:36px;accent-color:var(--lamp);margin:0}
+.pane{position:absolute;z-index:4;background:#141b29f7;border-radius:10px;padding:18px}
+#pF{right:max(3vw,12px);top:78px;bottom:20px;width:min(58vw,800px);display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.hd h2{font-size:30px}.hd p{color:#cfd3dc;font-size:15px;width:100%}
+.tipo{position:relative;flex:1;min-height:0}.tipo svg{width:100%;height:100%;display:block}
+.tipo polygon{fill:#ffc873;fill-opacity:0;stroke:#ffc873;stroke-opacity:0;stroke-width:7;cursor:pointer}.tipo polygon:hover,.tipo polygon:focus{fill-opacity:.3;stroke-opacity:1;outline:0}
+.tipo g text{font:600 46px Figtree,sans-serif;fill:#241703;text-anchor:middle;pointer-events:none}.tipo g circle{fill:#ffc873;pointer-events:none}
+#stage{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 40% 45%,#3a4253,#141a26 75%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cv:active{cursor:grabbing}
+#shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+#pU{right:max(3vw,12px);bottom:20px;width:min(380px,calc(100vw - 24px));z-index:6}#pU h2{font-size:32px}#pU .m{color:var(--lamp);font-weight:600;font-size:18px;margin:4px 0 10px}
+#pU ul{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}#pU li b{white-space:nowrap}#pU li{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:5px 0;border-bottom:1px solid #ffffff22}
+.th{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:3px}.th button{flex:none;padding:0;min-height:0;width:84px;height:60px;overflow:hidden;background:#333b4b;color:#fff;font-size:14px}.th img{width:100%;height:100%;object-fit:cover}.th button[aria-pressed=true]{outline:3px solid var(--lamp)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}#pU small,.ref{display:block;font-size:13px;color:#cfd3dc;margin-bottom:10px}
+#pL{right:max(3vw,12px);bottom:20px;width:min(380px,calc(100vw - 24px));z-index:6}#pL h2{font-size:32px}#pL .m{color:var(--lamp);font-weight:600;font-size:18px;margin:4px 0 10px}#pL small{display:block;font-size:14px;line-height:1.4;color:#cfd3dc;margin:10px 0;min-height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:44px;padding:8px 12px;font-size:14px;background:#ffffff1c;color:#fff;flex:none}.chips button[aria-pressed=true]{background:var(--lamp);color:#241703}
+#pL .row{flex-wrap:nowrap}#pL .row button{padding:12px 8px;font-size:15px;white-space:nowrap}@media(min-width:821px){.chips button{min-height:38px;padding:7px 10px}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}#pins button{position:absolute;left:0;top:0;width:30px;height:30px;min-height:0;margin:-15px;padding:0;border-radius:50%;font-size:14px;background:#141b29e6;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:auto}#pins button[aria-pressed=true]{background:var(--lamp);color:#241703}
+#fls .lz{stroke-opacity:.0}#wait{position:absolute;left:30px;bottom:30px}
+@media(max-width:820px){.top nav a:not(:last-child){display:none}
+.lead{left:16px;right:16px;top:auto;bottom:14px;transform:none;width:auto}.lead img{display:none}.lead h1{font-size:34px}.lead p{margin:6px 0 12px;font-size:16px}.hero.h::after{content:'';position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0a0f1a00,#0a0f1af2 55%);pointer-events:none}.lead{z-index:2}
+#pF{left:8px;right:8px;width:auto;top:auto;bottom:8px;height:62%;padding:14px}.hd h2{font-size:26px}#pU,#pL{left:8px;right:8px;bottom:8px;width:auto;padding:14px}#pL h2{font-size:26px}#pL .m{margin:2px 0 8px;font-size:16px}#pins button{width:26px;height:26px;margin:-13px;font-size:13px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:3px 14px}#pU h2{font-size:26px}#pU .m{margin:2px 0 6px}#pU li{font-size:14px;padding:3px 0}}
+</style>
+<header class="hero h" id="inicio">
+ <div id="cam"><img src="img/noite.webp" alt="Imagem oficial do Voya Residence ao anoitecer, vista da esquina"><svg viewBox="0 0 2150 2296" id="fls" aria-hidden="true"></svg></div>
+ <div class="top"><a href="#inicio" id="brand">VOYA</a><nav><a href="#plantas">Plantas</a><a href="#lazer">Lazer</a><a href="#local">Localização</a><a href="#contato">Contato</a></nav></div>
+ <div class="lead" id="lead"><img src="img/logo.png" alt="Voya Residence"><h1>Escolha um andar e entre.</h1><p>Toque no prédio para ver a planta do andar e abrir cada apartamento em 3D.</p>
+  <div class="pick"><label for="fl">Andar <output id="fo" for="fl">20º</output></label><input type="range" id="fl" min="9" max="32" value="20"></div><button class="ghost" id="bL" style="width:100%;margin-top:10px">Conhecer o lazer em 3D</button></div>
+ <section class="pane" id="pF" hidden><div class="hd"><h2 id="ft">20º andar</h2><button class="ghost" id="bH">Ver o prédio</button><p>Toque em um apartamento para abrir em 3D.</p></div><div class="tipo" id="tipo"></div>
+  <div class="pick" style="padding:8px 12px 0"><label for="f2">Trocar de andar</label><input type="range" id="f2" min="9" max="32" value="20"></div></section>
+ <div id="stage" hidden><canvas id="cv" role="img" aria-label="Planta do apartamento em 3D. Arraste para girar."></canvas><img id="shot" hidden alt=""><p id="wait" hidden>Abrindo a planta…</p>
+  <section class="pane" id="pU"><h2 id="ut"></h2><p class="m" id="um"></p><ul id="ur"></ul><div class="th" id="th"></div><small id="un"></small><div class="row"><button class="ghost" id="bF">Voltar ao andar</button><button class="hot" id="bN">Próximo apto</button></div></section>
+  <div id="pins" hidden></div>
+  <section class="pane" id="pL" hidden><h2>Andar do lazer</h2><p class="m" id="lm"></p><div class="chips" id="lc"></div><small id="ln"></small><div class="row"><button class="ghost" id="lP">Ver no prédio</button><button class="hot" id="lF" hidden>Ver a imagem</button><button class="ghost" id="lH">Sair</button></div></section></div>
+</header>
+
+<main>
+<style>
+.pl{background:var(--mural);color:var(--ink)}.sub{margin-top:14px;font-size:17px;max-width:60ch}.flt{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}.flt button{background:#1c1b1a14;color:var(--ink)}.flt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:18px}.cards button{display:block;text-align:left;background:var(--graph);color:#fff;padding:0;border-radius:8px;overflow:hidden;font-weight:400}.cards button:hover{outline:3px solid var(--lamp)}
+.cards i{display:flex;align-items:center;justify-content:center;height:290px;padding:18px}.cards i img{max-height:100%;width:auto}.cards b{display:flex;justify-content:space-between;font:400 24px/1 "Gilda Display",serif;padding:0 18px}.cards span{display:block;padding:8px 18px 18px;font-size:15px;line-height:1.4;color:#dcdad7}
+</style>
+<section class="band pl" id="plantas"><div class="in"><h2>Dez plantas por andar, de 32 a 65 m²</h2><p class="sub">A planta se repete nos 24 pavimentos tipo. Abra qualquer uma para girar em 3D e ver os ambientes.</p>
+<div class="flt" id="flt"><button aria-pressed="true" data-q="">Todas</button><button aria-pressed="false" data-q="0">Studios e lofts</button><button aria-pressed="false" data-q="2">2 quartos</button></div><div class="cards" id="cards"></div></div></section>
+
+<style>
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px)}.gal figure{flex:none;margin:0;width:min(82vw,860px);scroll-snap-align:center}.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}.gal figcaption{margin-top:10px;font-size:16px}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}.nav{display:flex;gap:8px}.full{padding-inline:0}.full>.in{padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw)}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(36px,5vw,60px)}.figs b{display:block;font:400 clamp(48px,7vw,88px)/1 "Gilda Display",serif;color:var(--lamp)}.figs span{display:block;margin-top:8px}@media(max-width:700px){.figs{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band full" id="fachada"><div class="in gh"><h2>O projeto em quatro ângulos</h2><div class="nav"><button class="ghost" data-g="gf" data-d="-1">Anterior</button><button class="ghost" data-g="gf" data-d="1">Próxima</button></div></div><div class="gal" id="gf" tabindex="0" aria-label="Fachadas"></div>
+<div class="in"><div class="figs"><div><b>32</b><span>pavimentos</span></div><div><b>24</b><span>pavimentos tipo</span></div><div><b>10</b><span>apartamentos por andar</span></div><div><b>600 m</b><span>até o mar</span></div></div></div></section>
+
+<style>.laz{background:#14525a}.lp{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(36px,5vw,64px)}.lp ol{columns:2;column-gap:28px;margin:18px 0 0;padding-left:24px}.lp li{padding:5px 0 5px 4px}.lp h3{font-size:30px}.lp li::marker{font-weight:600;color:var(--lamp)}@media(max-width:820px){.lp{grid-template-columns:1fr}}</style>
+<section class="band full laz" id="lazer"><div class="in gh"><h2>Um andar inteiro de lazer</h2><div class="nav"><button class="ghost" data-g="gl" data-d="-1">Anterior</button><button class="ghost" data-g="gl" data-d="1">Próxima</button></div></div><div class="gal" id="gl" tabindex="0" aria-label="Imagens do lazer"></div>
+<div class="in lp"><img src="img/lazer.webp" loading="lazy" alt="Planta do pavimento de lazer com os 16 ambientes numerados"><div><h3>16 ambientes</h3><button class="hot" id="bL2" style="margin-top:16px">Abrir o lazer em 3D</button><ol><li>Piscina adulto</li><li>Deck externo</li><li>Piscina infantil</li><li>Pet place</li><li>Quadra poliesportiva</li><li>Coworking</li><li>Área gourmet</li><li>Salão de festas I</li><li>Praça de fogo</li><li>Salão de festas II</li><li>Brinquedoteca</li><li>Sala de jogos</li><li>Salão de festas III</li><li>Lavanderia</li><li>Smart market</li><li>Academia</li></ol></div></div></section>
+
+<style>.loc{position:relative;background:#0a0f1a;display:grid;grid-template-columns:1.3fr 1fr}.loc>img{width:100%;height:100%;object-fit:cover;max-height:720px}.loc>div{padding:clamp(32px,5vw,76px) max(5vw,16px) clamp(32px,5vw,76px) clamp(16px,5vw,70px);align-self:center}.loc dl{margin:26px 0 0}.loc dl div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid #ffffff33}.loc dt{font-size:17px}.loc dd{margin:0;font-weight:600;color:var(--lamp)}.loc p{margin-top:16px;color:#dfe2e8}@media(max-width:820px){.loc{grid-template-columns:1fr}.loc>div{padding-left:16px}}</style>
+<section class="loc" id="local"><img src="img/fundos.webp" loading="lazy" alt="Vista aérea do Voya com o mar ao fundo"><div><h2>A 600 metros do mar de Porto Belo</h2><p>Rua Sebastião Gonçalves Filho com Rua Luíz Scaburi.</p><dl><div><dt>Praia de Perequê</dt><dd>1,1 km, 3 min</dd></div><div><dt>Praia das Vieiras</dt><dd>1,3 km, 4 min</dd></div><div><dt>Praia do Araçá</dt><dd>6,3 km, 13 min</dd></div></dl><p>Previsão da construtora: início da obra no 2º semestre de 2028 e entrega no 2º semestre de 2033.</p></div></section>
+
+
+<style>.cta{background:var(--lamp);color:#241703}.cta .g{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}.cta p{margin-top:14px;font-size:17px}.dark{background:var(--ink);color:#fff}.dark:hover{background:#3a3836}footer{background:#0a0f1a;color:#cfd3dc;font-size:14px;padding:30px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}footer p{max-width:64ch}</style>
+<section class="band cta" id="contato"><div class="in g"><div><h2>Fale com o Tiago sobre o Voya</h2><p>Tiago Costa, corretor de imóveis. WhatsApp (47) 99681-1121</p></div><a class="btn dark" id="wa" href="https://wa.me/5547996811121?text=Ol%C3%A1%2C%20Tiago!%20Vi%20a%20p%C3%A1gina%20do%20Voya%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a></div></section>
+</main>
+<footer><div class="in"><p id="ri">Registro de incorporação nº 4-32.589, Registro de Imóveis de Porto Belo/SC.</p><p>Tiago Costa, CRECI 33.641. Instagram @tiago.imoveissc</p><p>Imagens e plantas ilustrativas do catálogo da Sanmar Empreendimentos, com nitidez ampliada digitalmente. Acabamentos e itens entregues devem ser conferidos no memorial descritivo.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="voya.js" defer></script>
+</body></html>
