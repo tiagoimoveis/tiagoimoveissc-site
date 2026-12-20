@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),hero=$('inicio'),wide=()=>hero.clientWidth>820;
+const $=i=>document.getElementById(i),hero=$('inicio'),wide=()=>hero.clientWidth>820,side=()=>wide()||matchMedia('(min-width:560px) and (max-height:760px)').matches;
 // ---------- Dados do catálogo. q = quartos separados (0 = studio/loft)
 const U=[0,
 {a:64,q:2,r:[['Living','30,30'],['Quarto 1','9,20'],['Quarto 2','9,20'],['Banheiros','2 de 2,88'],['Lavabo','1,45']],i:['a1a','a1b']},
@@ -44,7 +44,7 @@ $('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){hero.scrollIntoView();open(+b.dataset.n)}};
 
 // ---------- Apartamento
-const size=()=>{const b=$('pL').hidden?$('pU'):$('pL');$('shot').style.height=wide()?'':hero.clientHeight-b.offsetHeight+4+'px'};
+const size=()=>{const b=$('pL').hidden?$('pU'):$('pL');$('shot').style.height=side()?'':hero.clientHeight-b.offsetHeight+4+'px'};
 const cap={a1a:'Cozinha',a1b:'Living',a2a:'Ambiente integrado',a2b:'Cama e cozinha',a6a:'Living',a6b:'Cozinha',x1:'Suíte',a8a:'Living e cozinha',a8b:'Living',x2:'Quarto',a9a:'Jantar',a9b:'Living'};
 // ---------- Sol: orientação pelas ruas do mapa e pelas imagens do catálogo. Na planta: baixo 30°, esquerda 120°, cima 210°, direita 300°
 const SOL={lat:-27.1626,lon:-48.564,est:{ver:-23.44,equ:0,inv:23.44}},FC={N:['Norte',30],L:['Leste',120],S:['Sul',210],O:['Oeste',300]};
@@ -63,11 +63,11 @@ const dial=()=>{const c=Math.cos(S.th),n=Math.sin(S.th),P2=(x,z)=>[x*c-z*n,x*n+z
  let p='';for(let t=4.5;t<=20;t+=.25){const s=astro(est,t);if(s.alt>=0)p+=(p?'L':'M')+f(sk(s))}const s=astro(est,+$('sh').value),o=s.alt>0?sk(s):0;
  $('dial').innerHTML=`<circle r="58" fill="#0a0f1acc"/><circle r="40" fill="none" stroke="#ffffff55"/><path d="${p}" fill="none" stroke="#ffc873" stroke-width="1.6" stroke-dasharray="3 3"/>`+[['N',0],['L',90],['S',180],['O',270]].map(([a,z])=>{const q=A(z*R,50);return`<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}"${a==='N'?' style="fill:#ffc873"':''}>${a}</text>`}).join('')+(o?`<path d="M0,0L${f(o)}" stroke="#ffc873" stroke-width="1"/><circle cx="${o[0].toFixed(1)}" cy="${o[1].toFixed(1)}" r="6.5" fill="#ffc873"/>`:'')+'<circle r="2.5" fill="#fff"/>'};
 $('se').onclick=e=>{const b=e.target.closest('button');if(b){est=b.dataset.e;sunGo()}};$('sh').oninput=sunGo;
-const view=v=>{const k=v==='sol'?'':v;sunOn=v==='sol';$('ur').hidden=sunOn;$('sol').hidden=$('sn').hidden=!sunOn;$('un').hidden=sunOn;$('dial').toggleAttribute('hidden',!sunOn);if(sunOn)sunUI();$('shot').hidden=!k;if(k){$('shot').src=`img/${k}.webp`;$('shot').alt=(cap[k]||'Imagem')+' ilustrativa'}size();for(const b of $('th').children)b.setAttribute('aria-pressed',b.dataset.k===v);if(S)fit();sunGo()};
+const view=v=>{const k=v==='sol'?'':v;sunOn=v==='sol';$('pU').classList.toggle('s',sunOn);$('ur').hidden=sunOn;$('sol').hidden=$('sn').hidden=!sunOn;$('un').hidden=sunOn;$('dial').toggleAttribute('hidden',!sunOn);if(sunOn)sunUI();$('shot').hidden=!k;if(k){$('shot').src=`img/${k}.webp`;$('shot').alt=(cap[k]||'Imagem')+' ilustrativa'}size();for(const b of $('th').children)b.setAttribute('aria-pressed',b.dataset.k===v);if(S)fit();sunGo()};
 const panel=l=>{$('pU').hidden=l;$('pL').hidden=$('pins').hidden=!l};
 const open=n=>{const ks=sunOn;unit=n;panel(false);const u=U[n];hero.classList.remove('h');show('u');$('ut').textContent='Apartamento '+nn(n);$('um').textContent=`${u.a} m², ${kind(n).toLowerCase()}`;
  $('ur').innerHTML=u.r.map(([a,b])=>`<li><span>${a}</span><b>${b} m²</b></li>`).join('');
- $('th').innerHTML=`<button data-k="" aria-pressed="true">Planta 3D</button><button data-k="sol" aria-pressed="false">Sol</button>`+u.i.map(k=>`<button data-k="${k}" aria-pressed="false"><img src="img/${k}.webp" alt="${cap[k]}"></button>`).join('');
+ $('th').innerHTML=`<button data-k="" aria-pressed="true">Planta 3D</button><button data-k="sol" class="sb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>Ver o sol</button>`+u.i.map(k=>`<button data-k="${k}" aria-pressed="false"><img src="img/${k}.webp" alt="${cap[k]}"></button>`).join('');
  $('un').textContent=u.ref?'Imagens do apto 02, que tem a mesma metragem.':u.i.length?'Imagens ilustrativas do catálogo.':'O catálogo não traz imagens internas deste apartamento.';
  view('');$('wait').hidden=false;ready.then(()=>{D3(n);$('wait').hidden=true;view(ks?'sol':'')}).catch(e=>{console.error(e);$('wait').textContent='A planta 3D não abriu neste aparelho.';view('');$('shot').src=`img/p${n}.webp`;$('shot').style.objectFit='contain';$('shot').hidden=false})};
 $('th').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.k)};$('bN').onclick=()=>open(unit%10+1);
@@ -93,8 +93,8 @@ let S=null;const D3=n=>{const T=THREE;if(!S){const R=new T.WebGLRenderer({canvas
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.an=performance.now();S.ph=.06;S.th=0}draw()};
 const light=(b,k)=>{const l=S.l,c=l.shadow.camera;l.position.set(-7*k,12*k,5*k);Object.assign(c,{left:-b,right:b,top:b,bottom:-b,near:1,far:30*k});c.updateProjectionMatrix()};
 const fit=()=>{const c=$('cv'),w=c.clientWidth,h=c.clientHeight;if(!w||!S||!S.p)return;S.R.setSize(w,h,false);S.w=w;S.h=h;S.cam.aspect=w/h;
- const b=S.L?$('pL'):$('pU'),fw=wide()?w-b.offsetWidth-60:w,fh=wide()?h-80:h-b.offsetHeight-70,d=Math.hypot(S.p.w,S.p.h),t=Math.tan(17*Math.PI/180);S.r=Math.max((S.p.h*.92+1.6)/(2*t)*h/fh,(S.p.w*.88+S.p.h*.48+.6)/(2*t)*h/fw)*(wide()?1.1:1.02);
- S.cam.setViewOffset(w,h,wide()?(w-fw)/2:0,wide()?(S.L?0:34):(h-fh)/2-60,w,h);S.cam.updateProjectionMatrix();if(S.L){S.rd=S.r*.98;S.rb=94/(2*t)*h/fh;size()}};
+ const b=S.L?$('pL'):$('pU'),fw=side()?w-b.offsetWidth-60:w,fh=side()?h-80:h-b.offsetHeight-70,d=Math.hypot(S.p.w,S.p.h),t=Math.tan(17*Math.PI/180);S.r=Math.max((S.p.h*.92+1.6)/(2*t)*h/fh,(S.p.w*.88+S.p.h*.48+.6)/(2*t)*h/fw)*(side()?1.1:1.02);
+ S.cam.setViewOffset(w,h,side()?(w-fw)/2:0,side()?(S.L?0:34):(h-fh)/2-60,w,h);S.cam.updateProjectionMatrix();if(S.L){S.rd=S.r*.98;S.rb=94/(2*t)*h/fh;size()}};
 const draw=()=>{if(S&&!S.pend)S.pend=requestAnimationFrame(t=>{S.pend=0;if(!S.w)return;if(S.tw){const w=S.tw,k=Math.min(1,Math.max(0,(t-w.t0)/w.ms)),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;for(const q of ['lift','th','ph','rr'])S[q]=w.a[q]+(w.z[q]-w.a[q])*e;S.tg.lerpVectors(w.a.tg,w.z.tg,e);if(k<1)draw();else S.tw=null}
  if(S.an){const k=Math.min(1,Math.max(0,(t-S.an)/1600)),e=1-(1-k)**3;S.ph=.06+.66*e;S.th=-.5*e;if(k<1)draw();else S.an=0}
  const r=(S.L?S.rr:S.r)*S.z,g=S.tg;S.cam.position.set(g.x+r*Math.sin(S.ph)*Math.sin(S.th),g.y+r*Math.cos(S.ph),g.z+r*Math.sin(S.ph)*Math.cos(S.th));S.cam.lookAt(g);if(S.L)S.L.up();if(sunOn)dial();S.R.render(S.sc,S.cam);if(S.L)pins()})};
@@ -146,4 +146,6 @@ const G={gf:[['dia','Esquina, de dia'],['frente','Frente para a Rua Luíz Scabur
 for(const k in G){$(k).innerHTML=G[k].map(([s,c])=>`<figure><img src="img/${s}.webp" loading="lazy" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');$(k).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(k,d)}}}
 const step=(k,d)=>{const g=$(k);g.scrollBy({left:d*(g.children[0].offsetWidth+12),behavior:'smooth'})};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>step(b.dataset.g,+b.dataset.d));
+// Link direto: #apto06 abre o apartamento, #apto06-sol ja abre com o sol ligado
+const ir=()=>{const m=/^#apto(\d{1,2})(-sol)?$/.exec(location.hash);if(m&&U[+m[1]]){sunOn=!!m[2];hero.scrollIntoView();open(+m[1])}};addEventListener('hashchange',ir);ir();
 }
