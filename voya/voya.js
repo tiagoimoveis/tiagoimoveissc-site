@@ -65,11 +65,11 @@ const dial=()=>{const c=Math.cos(S.th),n=Math.sin(S.th),P2=(x,z)=>[x*c-z*n,x*n+z
 $('se').onclick=e=>{const b=e.target.closest('button');if(b){est=b.dataset.e;sunGo()}};$('sh').oninput=sunGo;
 const view=v=>{const k=v==='sol'?'':v;sunOn=v==='sol';$('pU').classList.toggle('s',sunOn);$('ur').hidden=sunOn;$('sol').hidden=$('sn').hidden=!sunOn;$('un').hidden=sunOn;$('dial').toggleAttribute('hidden',!sunOn);if(sunOn)sunUI();$('shot').hidden=!k;if(k){$('shot').src=`img/${k}.webp`;$('shot').alt=(cap[k]||'Imagem')+' ilustrativa'}size();for(const b of $('th').children)b.setAttribute('aria-pressed',b.dataset.k===v);if(S)fit();sunGo()};
 const panel=l=>{$('pU').hidden=l;$('pL').hidden=$('pins').hidden=!l};
-const open=n=>{const ks=sunOn;unit=n;panel(false);const u=U[n];hero.classList.remove('h');show('u');$('ut').textContent='Apartamento '+nn(n);$('um').textContent=`${u.a} m², ${kind(n).toLowerCase()}`;
+const open=n=>{unit=n;panel(false);const u=U[n];hero.classList.remove('h');show('u');$('ut').textContent='Apartamento '+nn(n);$('um').textContent=`${u.a} m², ${kind(n).toLowerCase()}`;
  $('ur').innerHTML=u.r.map(([a,b])=>`<li><span>${a}</span><b>${b} m²</b></li>`).join('');
  $('th').innerHTML=`<button data-k="" aria-pressed="true">Planta 3D</button><button data-k="sol" class="sb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>Ver o sol</button>`+u.i.map(k=>`<button data-k="${k}" aria-pressed="false"><img src="img/${k}.webp" alt="${cap[k]}"></button>`).join('');
  $('un').textContent=u.ref?'Imagens do apto 02, que tem a mesma metragem.':u.i.length?'Imagens ilustrativas do catálogo.':'O catálogo não traz imagens internas deste apartamento.';
- view('');$('wait').hidden=false;ready.then(()=>{D3(n);$('wait').hidden=true;view(ks?'sol':'')}).catch(e=>{console.error(e);$('wait').textContent='A planta 3D não abriu neste aparelho.';view('');$('shot').src=`img/p${n}.webp`;$('shot').style.objectFit='contain';$('shot').hidden=false})};
+ view('');$('wait').hidden=false;ready.then(()=>{D3(n);$('wait').hidden=true;view('sol')}).catch(e=>{console.error(e);$('wait').textContent='A planta 3D não abriu neste aparelho.';view('');$('shot').src=`img/p${n}.webp`;$('shot').style.objectFit='contain';$('shot').hidden=false})};
 $('th').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.k)};$('bN').onclick=()=>open(unit%10+1);
 
 // ---------- 3D: planta oficial no piso e paredes levantadas a partir dela (1 unidade = 1 m)
@@ -146,6 +146,6 @@ const G={gf:[['dia','Esquina, de dia'],['frente','Frente para a Rua Luíz Scabur
 for(const k in G){$(k).innerHTML=G[k].map(([s,c])=>`<figure><img src="img/${s}.webp" loading="lazy" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');$(k).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(k,d)}}}
 const step=(k,d)=>{const g=$(k);g.scrollBy({left:d*(g.children[0].offsetWidth+12),behavior:'smooth'})};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>step(b.dataset.g,+b.dataset.d));
-// Link direto: #apto06 abre o apartamento, #apto06-sol ja abre com o sol ligado
-const ir=()=>{const m=/^#apto(\d{1,2})(-sol)?$/.exec(location.hash);if(m&&U[+m[1]]){sunOn=!!m[2];hero.scrollIntoView();open(+m[1])}};addEventListener('hashchange',ir);ir();
+// Link direto: #apto06 ou #apto06-sol abre o apartamento com o sol ligado
+const ir=()=>{const m=/^#apto(\d{1,2})(-sol)?$/.exec(location.hash);if(m&&U[+m[1]]){hero.scrollIntoView();open(+m[1])}};addEventListener('hashchange',ir);ir();
 }
